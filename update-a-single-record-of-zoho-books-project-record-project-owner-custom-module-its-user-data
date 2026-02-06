@@ -1,0 +1,30 @@
+
+
+orgId = "783####185";
+projectId = "33414680####7206098";
+newOwnerId = "334#########648066";
+
+// Build custom_fields array
+customFieldsList = List();
+ownerField = Map();
+ownerField.put("api_name", "cf_owner");
+ownerField.put("value", newOwnerId);
+customFieldsList.add(ownerField);
+
+updateMap = Map();
+updateMap.put("custom_fields", customFieldsList);
+
+updateUrl = "https://www.zohoapis.com/books/v3/projects/" + projectId + "?organization_id=" + orgId;
+
+info "Body: " + updateMap.toString();
+
+updateResponse = invokeurl
+[
+    url: updateUrl
+    type: PUT
+    parameters: updateMap.toString()
+    headers: {"Content-Type": "application/json"}
+    connection: "zoho_books_nw"
+];
+
+info updateResponse;
